@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Food Delivery Time Prediction using a machine learning model.">
+  <title>FoodTime — Delivery Time Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">🍔</span><span>FoodTime</span></a>
+  <nav>
+    <a href="#predict">Predict</a>
+    <a href="#about">About</a>
+    <a href="#model">Model</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">ICT336 • Machine Learning Project</span>
+      <h1>Know your food<br><span>delivery time.</span></h1>
+      <p>Enter a few delivery details and get an estimated delivery time in seconds.</p>
+      <a class="primary-btn" href="#predict">Start Prediction <span>→</span></a>
+      <div class="trust-row">
+        <span>✓ No personal data</span>
+        <span>✓ Instant result</span>
+        <span>✓ ML-powered</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="floating-badge">⚡ Instant prediction</div>
+      <div class="delivery-art">
+        <div class="road"></div>
+        <div class="pin">📍</div>
+        <div class="scooter">🛵</div>
+        <div class="home-icon">🏠</div>
+      </div>
+      <div class="mini-result">
+        <div><small>Estimated time</small><strong>42 min</strong></div>
+        <span class="good-dot">●</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="predict" class="section">
+    <div class="section-heading">
+      <span class="eyebrow">01 • Prediction</span>
+      <h2>Tell us about the delivery</h2>
+      <p>Use the information available when an order is being delivered.</p>
+    </div>
+
+    <form id="predictionForm" class="form-card" novalidate>
+      <div class="form-grid">
+        <label class="field">
+          <span>Distance <b>*</b></span>
+          <div class="input-wrap"><input id="distance" type="number" min="0.1" max="100" step="0.01" placeholder="e.g. 7.5" required><em>km</em></div>
+          <small>Restaurant to delivery destination</small>
+        </label>
+
+        <label class="field">
+          <span>Food preparation time <b>*</b></span>
+          <div class="input-wrap"><input id="prep" type="number" min="1" max="120" step="1" placeholder="e.g. 20" required><em>min</em></div>
+          <small>Estimated time to prepare the order</small>
+        </label>
+
+        <label class="field">
+          <span>Courier experience <b>*</b></span>
+          <div class="input-wrap"><input id="experience" type="number" min="0" max="50" step="0.1" placeholder="e.g. 3" required><em>years</em></div>
+          <small>Courier experience in years</small>
+        </label>
+
+        <label class="field">
+          <span>Weather <b>*</b></span>
+          <select id="weather" required>
+            <option value="">Select weather</option><option>Clear</option><option>Foggy</option><option>Rainy</option><option>Snowy</option><option>Windy</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Traffic level <b>*</b></span>
+          <select id="traffic" required>
+            <option value="">Select traffic</option><option>Low</option><option>Medium</option><option>High</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Time of day <b>*</b></span>
+          <select id="timeOfDay" required>
+            <option value="">Select time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Vehicle type <b>*</b></span>
+          <select id="vehicle" required>
+            <option value="">Select vehicle</option><option>Bike</option><option>Car</option><option>Scooter</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="errorBox" class="error-box" role="alert" hidden></div>
+      <button class="primary-btn predict-btn" type="submit">Predict Delivery Time <span>→</span></button>
+      <p class="privacy-note">🔒 Your inputs are processed in your browser and are not stored by this website.</p>
+    </form>
+
+    <section id="result" class="result-card" hidden>
+      <div class="result-top">
+        <div>
+          <span class="eyebrow">02 • Your result</span>
+          <h2>Estimated delivery time</h2>
+        </div>
+        <button id="resetBtn" class="ghost-btn">New prediction</button>
+      </div>
+      <div class="result-main">
+        <div class="big-number"><strong id="minutes">--</strong><span>minutes</span></div>
+        <div class="result-message" id="resultMessage"></div>
+      </div>
+      <div class="breakdown">
+        <h3>Prediction details</h3>
+        <div id="summary" class="summary-grid"></div>
+      </div>
+      <p class="disclaimer">This is an estimate, not a guaranteed delivery time. Model accuracy can vary, especially under high-traffic conditions.</p>
+    </section>
+  </section>
+
+  <section id="about" class="info-section">
+    <div class="info-card">
+      <span class="eyebrow">03 • About the project</span>
+      <h2>How it works</h2>
+      <p>The system predicts delivery time from distance, weather, traffic, time of day, vehicle type, food preparation time and courier experience.</p>
+      <div class="steps">
+        <div><b>1</b><span>Enter delivery details</span></div>
+        <div><b>2</b><span>Machine learning model processes them</span></div>
+        <div><b>3</b><span>Receive an estimated time</span></div>
+      </div>
+    </div>
+    <div id="model" class="model-card">
+      <span class="eyebrow">Model performance</span>
+      <div class="metric"><strong>6.06</strong><span>minutes<br>Test MAE</span></div>
+      <div class="metric"><strong>82.1%</strong><span>R²<br>Test score</span></div>
+      <p>Current best model: <b>Linear Regression</b></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>FoodTime • ICT336 Food Delivery Time Prediction</span>
+  <span>Built for educational use</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
